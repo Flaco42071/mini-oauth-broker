@@ -1,0 +1,14 @@
+services:
+  oauth-broker:
+    build: .
+    restart: always
+    environment:
+      GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID}
+      GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET}
+      BASE_URL: ${BASE_URL}
+      PORT: ${PORT}
+    volumes:
+      - oauth_data:/app/data
+
+volumes:
+  oauth_data:
